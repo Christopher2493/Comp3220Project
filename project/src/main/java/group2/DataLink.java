@@ -34,10 +34,12 @@ String patients = "CREATE TABLE IF NOT EXISTS patients ("
                 + "	PatientName VARCHAR(255) NOT NULL"
                 + ");";
 String appointments = "CREATE TABLE IF NOT EXISTS appointments ("
-                + "	PatientId INTEGER PRIMARY KEY,"
+                + "	AppointmentId INTEGER PRIMARY KEY,"
+                + "	PatientId INTEGER NOT NULL,"
                 + "	DocId INTEGER NOT NULL,"
                 + "	Date VARCHAR(255) NOT NULL,"
                 + "	Time VARCHAR(255) NOT NULL,"
+                + " UNIQUE(DocId,Date,Time),"
                 + " FOREIGN KEY (DocId)"
                 + " REFERENCES doctors (DocId)"
                 + " ON DELETE CASCADE"
@@ -142,7 +144,8 @@ public void ShowTables(){ //only for use in showing all tables, will not be acce
             var rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
-                System.out.printf("%-10s%-10s%-20s%-20s\n",
+                System.out.printf("%-10s%-10s%-10s%-20s%-20s\n",
+                        rs.getInt("AppointmentID"),
                         rs.getInt("DocID"),
                         rs.getInt("PatientID"),
                         rs.getString("Date"),
@@ -316,7 +319,7 @@ stmt.execute(Command);
 
 }
 
-  /* 
+/* 
   // uncomment if you wish to run this file to do debug/developer things such as table creation/deletion/showing, ensure commented if pushing to git.
     public static void main(String[] args) {
         DataLink Run = new DataLink();
@@ -342,12 +345,16 @@ stmt.execute(Command);
         Run.InsertData("doctors",Values);
         String[] Values2 = {"172", " BBBBBBB "};
         Run.InsertData("doctors",Values2);
+        String[] Values31 = {"178", " CCCCCCC "};
+        Run.InsertData("doctors",Values31);
         String[] ValuesP = {"1082", " 1111111 "};
         Run.InsertData("patients",ValuesP);
-        String[] ValuesS = {"171","5-9" ,"5-9" ,"5-9" ,"5-9" ,"5-9" ," Away " ," Away "};
+        String[] ValuesS = {"171","5-10" ,"5-16" ,"9-18" ,"10-12" ,"5-20" ," Away " ," Away "};
         Run.InsertData("schedules",ValuesS);
         String[] ValuesA = {"1082","171" ," November 4th " ," 17:30 "};
         Run.InsertData("appointments",ValuesA);
+        String[] ValuesB = {"1082","178" ," November 5th " ," 18:30 "};
+        Run.InsertData("appointments",ValuesB);
         System.out.println("Find DocID 173 query result: "+ Run.SelectFind("doctors","DocID = 173"));
         System.out.println("Find DocID 172 query result: "+ Run.SelectFind("doctors","DocID = 172"));
         String[] Values3 = {"DocID","DocName"};
@@ -368,4 +375,4 @@ stmt.execute(Command);
     }*/
 
 
-}
+} 
